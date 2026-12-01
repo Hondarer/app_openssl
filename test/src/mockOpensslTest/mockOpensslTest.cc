@@ -31,8 +31,10 @@ TEST(mockOpensslTest, delegates_to_real_without_mock)
         &after_drain_error); // [手順] - Mock_openssl を注入せず BIO_s_secmem()、BIO_set_mem_eof_return()、PEM_read_bio_PrivateKey()、ERR_get_error() を実行する。
 
     // Assert
-    EXPECT_EQ(0, probe_ret);          // [確認_正常系] - 実 OpenSSL への委譲が成功すること。
-    EXPECT_NE(0UL, first_error);      // [確認_異常系] - 空の BIO に対する PEM_read_bio_PrivateKey() の失敗で ERR_get_error() が非 0 を返すこと。
+    EXPECT_EQ(0, probe_ret); // [確認_正常系] - 実 OpenSSL への委譲が成功すること。
+    EXPECT_NE(
+        0UL,
+        first_error); // [確認_異常系] - 空の BIO に対する PEM_read_bio_PrivateKey() の失敗で ERR_get_error() が非 0 を返すこと。
     EXPECT_EQ(0UL, after_drain_error); // [確認_正常系] - キュー回収後の ERR_get_error() が 0UL を返すこと。
 }
 
@@ -54,8 +56,8 @@ TEST(mockOpensslTest, delegates_to_real_with_default_action)
     mock_openssl_test_call_evp_pkey_free(nullptr, &caller_line);
 
     // Assert
-    EXPECT_EQ(0, probe_ret);          // [確認_正常系] - 未設定の呼び出しが実 OpenSSL へ委譲されること。
-    EXPECT_NE(0UL, first_error);      // [確認_異常系] - 実 OpenSSL の ERR_get_error() から非 0 を受け取ること。
+    EXPECT_EQ(0, probe_ret);           // [確認_正常系] - 未設定の呼び出しが実 OpenSSL へ委譲されること。
+    EXPECT_NE(0UL, first_error);       // [確認_異常系] - 実 OpenSSL の ERR_get_error() から非 0 を受け取ること。
     EXPECT_EQ(0UL, after_drain_error); // [確認_正常系] - 実 OpenSSL のエラー キュー回収後に 0UL を受け取ること。
 }
 
@@ -90,27 +92,28 @@ TEST(mockOpensslTest, overrides_new_auth_functions_and_macros)
     EXPECT_CALL(mock_openssl, BIO_ctrl(StrEq(expected_file), _, StrEq("mock_openssl_test_call_bio_set_mem_eof_return"),
                                        dummy_bio, BIO_C_SET_BUF_MEM_EOF_RETURN, 0L, nullptr))
         .WillOnce(Return(1L));
-    EXPECT_CALL(mock_openssl,
-                PEM_read_bio_PrivateKey(StrEq(expected_file), _, StrEq("mock_openssl_test_call_pem_read_bio_private_key"),
-                                        dummy_bio, &out_key, &dummy_password_cb, &dummy_userdata))
+    EXPECT_CALL(mock_openssl, PEM_read_bio_PrivateKey(StrEq(expected_file), _,
+                                                      StrEq("mock_openssl_test_call_pem_read_bio_private_key"),
+                                                      dummy_bio, &out_key, &dummy_password_cb, &dummy_userdata))
         .WillOnce(Return(dummy_key));
-    EXPECT_CALL(mock_openssl, EVP_PKEY_free(StrEq(expected_file), _, StrEq("mock_openssl_test_call_evp_pkey_free"), dummy_key))
+    EXPECT_CALL(mock_openssl,
+                EVP_PKEY_free(StrEq(expected_file), _, StrEq("mock_openssl_test_call_evp_pkey_free"), dummy_key))
         .WillOnce(Return());
-    EXPECT_CALL(mock_openssl, SSL_CTX_use_certificate(StrEq(expected_file), _,
-                                                      StrEq("mock_openssl_test_call_ssl_ctx_use_certificate"),
-                                                      dummy_ctx, dummy_cert))
+    EXPECT_CALL(mock_openssl,
+                SSL_CTX_use_certificate(StrEq(expected_file), _,
+                                        StrEq("mock_openssl_test_call_ssl_ctx_use_certificate"), dummy_ctx, dummy_cert))
         .WillOnce(Return(1));
-    EXPECT_CALL(mock_openssl, SSL_CTX_ctrl(StrEq(expected_file), _,
-                                           StrEq("mock_openssl_test_call_ssl_ctx_add_extra_chain_cert"), dummy_ctx,
-                                           SSL_CTRL_EXTRA_CHAIN_CERT, 0L, dummy_cert))
+    EXPECT_CALL(mock_openssl,
+                SSL_CTX_ctrl(StrEq(expected_file), _, StrEq("mock_openssl_test_call_ssl_ctx_add_extra_chain_cert"),
+                             dummy_ctx, SSL_CTRL_EXTRA_CHAIN_CERT, 0L, dummy_cert))
         .WillOnce(Return(1L));
-    EXPECT_CALL(mock_openssl, SSL_CTX_use_PrivateKey(StrEq(expected_file), _,
-                                                     StrEq("mock_openssl_test_call_ssl_ctx_use_private_key"), dummy_ctx,
-                                                     dummy_key))
+    EXPECT_CALL(mock_openssl,
+                SSL_CTX_use_PrivateKey(StrEq(expected_file), _, StrEq("mock_openssl_test_call_ssl_ctx_use_private_key"),
+                                       dummy_ctx, dummy_key))
         .WillOnce(Return(1));
-    EXPECT_CALL(mock_openssl, X509_STORE_add_cert(StrEq(expected_file), _,
-                                                  StrEq("mock_openssl_test_call_x509_store_add_cert"), dummy_store,
-                                                  dummy_cert))
+    EXPECT_CALL(mock_openssl,
+                X509_STORE_add_cert(StrEq(expected_file), _, StrEq("mock_openssl_test_call_x509_store_add_cert"),
+                                    dummy_store, dummy_cert))
         .WillOnce(Return(1));
     EXPECT_CALL(mock_openssl, ERR_get_error(StrEq(expected_file), _, StrEq("mock_openssl_test_call_err_get_error")))
         .WillOnce(Return(0xdeadbeefUL));
@@ -118,11 +121,12 @@ TEST(mockOpensslTest, overrides_new_auth_functions_and_macros)
     // Act
     const BIO_METHOD *method_ret = mock_openssl_test_call_bio_s_secmem(&line_bio_s_secmem);
     long eof_ret = mock_openssl_test_call_bio_set_mem_eof_return(dummy_bio, 0, &line_bio_ctrl);
-    EVP_PKEY *key_ret =
-        mock_openssl_test_call_pem_read_bio_private_key(dummy_bio, &out_key, &dummy_password_cb, &dummy_userdata, &line_pem_key);
+    EVP_PKEY *key_ret = mock_openssl_test_call_pem_read_bio_private_key(dummy_bio, &out_key, &dummy_password_cb,
+                                                                        &dummy_userdata, &line_pem_key);
     mock_openssl_test_call_evp_pkey_free(dummy_key, &line_evp_free);
     int use_cert_ret = mock_openssl_test_call_ssl_ctx_use_certificate(dummy_ctx, dummy_cert, &line_use_cert);
-    long extra_chain_ret = mock_openssl_test_call_ssl_ctx_add_extra_chain_cert(dummy_ctx, dummy_cert, &line_extra_chain);
+    long extra_chain_ret =
+        mock_openssl_test_call_ssl_ctx_add_extra_chain_cert(dummy_ctx, dummy_cert, &line_extra_chain);
     int use_key_ret = mock_openssl_test_call_ssl_ctx_use_private_key(dummy_ctx, dummy_key, &line_use_key);
     int add_cert_ret = mock_openssl_test_call_x509_store_add_cert(dummy_store, dummy_cert, &line_add_cert);
     unsigned long err_ret = mock_openssl_test_call_err_get_error(&line_err_get);
