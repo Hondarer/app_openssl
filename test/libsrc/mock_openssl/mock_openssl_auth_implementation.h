@@ -43,13 +43,15 @@
     } \
     MOCK_OPENSSL_AUTH_TRACE(name)
 
-#define MOCK_OPENSSL_AUTH_API(library, result, name, parameters, arguments, types, matchers, real_parameters, real_arguments, kind) \
+#define MOCK_OPENSSL_AUTH_API(library, result, name, parameters, arguments, types, matchers, real_parameters, \
+                              real_arguments, kind) \
     result delegate_real_##name parameters \
     { \
         (void)file; \
         (void)line; \
         (void)func; \
-        static auto real_fn = reinterpret_cast<decltype(&name)>(testing::resolveSharedSymbolOrExit(kLib##library##Name, #name)); \
+        static auto real_fn = \
+            reinterpret_cast<decltype(&name)>(testing::resolveSharedSymbolOrExit(kLib##library##Name, #name)); \
         return real_fn real_arguments; \
     } \
     result mock_##name parameters \

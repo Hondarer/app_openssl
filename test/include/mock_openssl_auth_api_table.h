@@ -1,8 +1,10 @@
 /* 認証で使用する API。宣言、実委譲、ラッパー、MOCK_METHOD、ON_CALL の共通一覧です。 */
 #ifndef MOCK_OPENSSL_AUTH_API
-#error "MOCK_OPENSSL_AUTH_API must be defined"
+    #error "MOCK_OPENSSL_AUTH_API must be defined"
 #endif
 
+/* API 表は 1 行に 1 つの API を並べる表のため、clang-format の折り返しの対象から外す。 */
+/* clang-format off */
 #if !defined(MOCK_OPENSSL_AUTH_ONE_FUNCTION) || defined(MOCK_OPENSSL_AUTH_FUNCTION_TLS_method)
 MOCK_OPENSSL_AUTH_API(Ssl, const SSL_METHOD *, TLS_method, (const char *file, const int line, const char *func), (file, line, func), (const char *, const int, const char *), (_, _, _), (void), (), VALUE)
 #endif
@@ -294,3 +296,4 @@ MOCK_OPENSSL_AUTH_API(Crypto, unsigned long, ERR_peek_last_error, (const char *f
 #if !defined(MOCK_OPENSSL_AUTH_ONE_FUNCTION) || defined(MOCK_OPENSSL_AUTH_FUNCTION_ERR_reason_error_string)
 MOCK_OPENSSL_AUTH_API(Crypto, const char *, ERR_reason_error_string, (const char *file, const int line, const char *func, unsigned long error), (file, line, func, error), (const char *, const int, const char *, unsigned long), (_, _, _, _), (unsigned long error), (error), VALUE)
 #endif
+/* clang-format on */
