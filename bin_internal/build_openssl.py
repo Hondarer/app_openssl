@@ -291,17 +291,27 @@ def variant_config_text(base_target):
     )
 
 
-def configure_args(platform, machine, config, prefix, openssldir, variant_config, linker=None):
+def configure_args(
+    platform, machine, config, prefix, openssldir, variant_config, linker=None, configure_dir=None,
+):
     """Configure に渡す引数。no-asm と no-pic は渡さない。
 
     variant_config は variant_config_text の内容を書いたファイルのパス。
     Windows では linker (MSVC の link.exe の絶対パス) を LD として渡す。
+    configure_dir (Configure を起動する作業ディレクトリ) を渡すと、--config を
+    そこからの相対パスにする。渡さない場合は絶対パスのままにし、成果物の識別に使う。
     """
+    # --prefix と --openssldir は Configure が絶対パスを求めるため、空白を含んだまま渡す。
+    # 生成される Makefile は、どちらも二重引用符で囲む。
     prefix_text = prefix.as_posix()
     openssldir_text = openssldir.as_posix()
-    variant_config_text_path = variant_config.as_posix()
-    if " " in prefix_text or " " in openssldir_text or " " in variant_config_text_path:
-        raise BuildError("OpenSSL の prefix に空白を含められません。")
+    if configure_dir is None:
+        variant_config_text_path = variant_config.as_posix()
+    else:
+        # Linux の Makefile (unix-Makefile.tmpl から生成) は、--config のファイルを
+        # 依存先に引用なしで書き出す。相対パスにして、配置先の空白をそこへ出さない。
+        # see: https://github.com/openssl/openssl/blob/openssl-3.5.9/Configurations/unix-Makefile.tmpl
+        variant_config_text_path = Path(os.path.relpath(variant_config, configure_dir)).as_posix()
     selected = config or "RelWithDebInfo"
     if selected not in ("Debug", "Release", "RelWithDebInfo"):
         raise BuildError(f"未対応の CONFIG です: {selected}")
@@ -1109,7 +1119,14 @@ def build_app(app, config):
                 variant_config,
                 variant_config_text(target_name(platform, platform_mod.machine())),
             )
-            configure_source(source, args, perl)
+            configure_source(
+                source,
+                configure_args(
+                    platform, platform_mod.machine(), config, prefix, openssldir, variant_config,
+                    linker, configure_dir=source,
+                ),
+                perl,
+            )
             write_text(gen_dir / "configure.stamp", "args=" + " ".join(args))
         if platform == "linux":
             assert_pic(source)

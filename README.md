@@ -197,6 +197,11 @@ Windows では、OpenSSL の公式の設定 (`/W3`) でも出る本体由来の�
 日本語環境で UTF-8 のソースを読むときの警告 (C4819) は、抑制せずに `-source-charset:utf-8` で読み方を正します。  
 Linux のビルドでは警告は出ません。
 
+ワークスペースの配置先が半角空白を含んでいても、Linux と Windows でビルドできます。  
+`--prefix` と `--openssldir` は空白を含んだ絶対パスで渡し、追加の設定ファイル (`--config`) は Configure の作業ディレクトリからの相対パスで渡します。  
+OpenSSL の Linux 向けの Makefile が、`--config` のファイルを依存先に引用なしで書き出すためです。  
+空白を含む配置先でのビルドは、makefw の空白の試験の対象外です。
+
 アーカイブ、ビルド スクリプト、Configure の引数が変わらず、配置物がそろっている場合は、ビルドを省略します。  
 `CONFIG=Debug` のときだけ Configure に `--debug` を渡し、`RelWithDebInfo` と `Release` は OpenSSL のリリース設定を使います。  
 パッケージの取得元、ハッシュ、更新手順は [packages/README.md](packages/README.md) を参照してください。

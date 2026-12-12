@@ -133,25 +133,31 @@ class BuildOpensslTest(unittest.TestCase):
             build_openssl.find_msvc_linker(lambda name: None)
         self.assertIn("cl", str(missing.exception))
 
-    def test_configure_args_reject_space_and_unknown_config(self):
-        with self.assertRaises(build_openssl.BuildError):
-            build_openssl.configure_args(
-                "linux",
-                "x86_64",
-                "RelWithDebInfo",
-                Path("/opt/my openssl/install"),
-                Path("/opt/my openssl/install/ssl"),
-                Path("/opt/openssl/gen/variant.conf"),
-            )
-        with self.assertRaises(build_openssl.BuildError):
-            build_openssl.configure_args(
-                "linux",
-                "x86_64",
-                "RelWithDebInfo",
-                Path("/opt/openssl/install"),
-                Path("/opt/openssl/install/ssl"),
-                Path("/opt/my openssl/gen/variant.conf"),
-            )
+    def test_configure_args_accept_space_and_reject_unknown_config(self):
+        # 配置先の空白は受け付け、--prefix と --openssldir は絶対パスのまま渡す。
+        args = build_openssl.configure_args(
+            "linux",
+            "x86_64",
+            "RelWithDebInfo",
+            Path("/opt/my openssl/gen/install"),
+            Path("/opt/my openssl/gen/install/ssl"),
+            Path("/opt/my openssl/gen/shlib-variant.conf"),
+        )
+        self.assertIn("--prefix=/opt/my openssl/gen/install", args)
+        self.assertIn("--openssldir=/opt/my openssl/gen/install/ssl", args)
+        self.assertIn("--config=/opt/my openssl/gen/shlib-variant.conf", args)
+        # 作業ディレクトリを渡すと、--config は相対パスになり、空白を含まない。
+        relative = build_openssl.configure_args(
+            "linux",
+            "x86_64",
+            "RelWithDebInfo",
+            Path("/opt/my openssl/gen/install"),
+            Path("/opt/my openssl/gen/install/ssl"),
+            Path("/opt/my openssl/gen/shlib-variant.conf"),
+            configure_dir=Path("/opt/my openssl/gen/src/openssl-3.5.9"),
+        )
+        self.assertIn("--config=../../shlib-variant.conf", relative)
+        self.assertIn("--prefix=/opt/my openssl/gen/install", relative)
         with self.assertRaises(build_openssl.BuildError):
             build_openssl.configure_args(
                 "linux",
