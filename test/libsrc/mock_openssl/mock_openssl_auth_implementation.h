@@ -1,6 +1,8 @@
 #ifndef MOCK_OPENSSL_AUTH_IMPLEMENTATION_H
 #define MOCK_OPENSSL_AUTH_IMPLEMENTATION_H
 
+#include <mock_instance.h>
+
 #ifndef MOCK_OPENSSL_AUTH_ONE_FUNCTION
     #error "Select one function before including the implementation"
 #endif
@@ -21,9 +23,9 @@
 
 #define MOCK_OPENSSL_AUTH_BODY_VALUE(result, name, arguments) \
     result mock_ret; \
-    if (_mock_openssl != nullptr) \
+    if (auto mock_call = TESTFW_MOCK_ACQUIRE(_mock_openssl); mock_call) \
     { \
-        mock_ret = _mock_openssl->name arguments; \
+        mock_ret = mock_call->name arguments; \
     } \
     else \
     { \
@@ -33,9 +35,9 @@
     return mock_ret;
 
 #define MOCK_OPENSSL_AUTH_BODY_VOID(result, name, arguments) \
-    if (_mock_openssl != nullptr) \
+    if (auto mock_call = TESTFW_MOCK_ACQUIRE(_mock_openssl); mock_call) \
     { \
-        _mock_openssl->name arguments; \
+        mock_call->name arguments; \
     } \
     else \
     { \

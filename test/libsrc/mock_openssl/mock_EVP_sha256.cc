@@ -1,4 +1,5 @@
 #include <test_com.h>
+#include <mock_instance.h>
 #include <sharedLibrary.h>
 #include <mock_openssl.h>
 
@@ -20,9 +21,9 @@ const EVP_MD *mock_EVP_sha256(const char *file, const int line, const char *func
 {
     const EVP_MD *mock_ret;
 
-    if (_mock_openssl != nullptr)
+    if (auto mock_call = TESTFW_MOCK_ACQUIRE(_mock_openssl); mock_call)
     {
-        mock_ret = _mock_openssl->EVP_sha256(file, line, func);
+        mock_ret = mock_call->EVP_sha256(file, line, func);
     }
     else
     {

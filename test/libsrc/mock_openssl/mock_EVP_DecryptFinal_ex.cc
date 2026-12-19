@@ -1,4 +1,5 @@
 #include <test_com.h>
+#include <mock_instance.h>
 #include <sharedLibrary.h>
 #include <mock_openssl.h>
 
@@ -22,9 +23,9 @@ int mock_EVP_DecryptFinal_ex(const char *file, const int line, const char *func,
 {
     int mock_ret;
 
-    if (_mock_openssl != nullptr)
+    if (auto mock_call = TESTFW_MOCK_ACQUIRE(_mock_openssl); mock_call)
     {
-        mock_ret = _mock_openssl->EVP_DecryptFinal_ex(file, line, func, ctx, out, outl);
+        mock_ret = mock_call->EVP_DecryptFinal_ex(file, line, func, ctx, out, outl);
     }
     else
     {

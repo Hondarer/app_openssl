@@ -1,4 +1,5 @@
 #include <test_com.h>
+#include <mock_instance.h>
 #include <sharedLibrary.h>
 #include <mock_openssl.h>
 
@@ -20,9 +21,9 @@ EVP_MD_CTX *mock_EVP_MD_CTX_new(const char *file, const int line, const char *fu
 {
     EVP_MD_CTX *mock_ret;
 
-    if (_mock_openssl != nullptr)
+    if (auto mock_call = TESTFW_MOCK_ACQUIRE(_mock_openssl); mock_call)
     {
-        mock_ret = _mock_openssl->EVP_MD_CTX_new(file, line, func);
+        mock_ret = mock_call->EVP_MD_CTX_new(file, line, func);
     }
     else
     {

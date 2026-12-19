@@ -1,4 +1,5 @@
 #include <test_com.h>
+#include <mock_instance.h>
 #include <sharedLibrary.h>
 #include <mock_openssl.h>
 
@@ -18,9 +19,9 @@ void delegate_real_EVP_CIPHER_CTX_free(const char *file, const int line, const c
 
 void mock_EVP_CIPHER_CTX_free(const char *file, const int line, const char *func, EVP_CIPHER_CTX *ctx)
 {
-    if (_mock_openssl != nullptr)
+    if (auto mock_call = TESTFW_MOCK_ACQUIRE(_mock_openssl); mock_call)
     {
-        _mock_openssl->EVP_CIPHER_CTX_free(file, line, func, ctx);
+        mock_call->EVP_CIPHER_CTX_free(file, line, func, ctx);
     }
     else
     {
