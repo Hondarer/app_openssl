@@ -1,6 +1,6 @@
 # OpenSSL 自身の Configure と make/nmake で静的ライブラリを作る。
 # makefw はこのディレクトリのソースをコンパイルしない。
-# see: https://github.com/openssl/openssl/blob/openssl-3.5.9/INSTALL.md
+# see: https://github.com/openssl/openssl/blob/openssl-3.5.10/INSTALL.md
 MAKEFW_BUILD := 1
 NO_LINK = 1
 

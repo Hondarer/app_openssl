@@ -1,25 +1,26 @@
 # packages
 
-[OpenSSL 3.5.9 のリリース](https://github.com/openssl/openssl/releases/tag/openssl-3.5.9) から取得した `openssl-3.5.9.tar.gz` を同梱します。
+[OpenSSL 3.5.10 のリリース](https://github.com/openssl/openssl/releases/tag/openssl-3.5.10) から取得した `openssl-3.5.10.tar.gz` を同梱します。
 
-- 取得元: <https://github.com/openssl/openssl/releases/download/openssl-3.5.9/openssl-3.5.9.tar.gz>
-- バージョン: 3.5.9
-- SHA-256: `603f5602e2eef00d77fbd429d34dcd5822bb301757a1bc9cdb24c670f1eb859a`
+- 取得元: <https://github.com/openssl/openssl/releases/download/openssl-3.5.10/openssl-3.5.10.tar.gz>
+- バージョン: 3.5.10
+- SHA-256: `809c73022dfbda5dc7c6c6908cb838d59cbbace61c02f4e6b5cbf0b3c456ca03`
 - ライセンス: アーカイブ内の `LICENSE.txt` (Apache License 2.0)
 
 ```sh
-curl -L -o app/openssl/packages/openssl-3.5.9.tar.gz \
-  https://github.com/openssl/openssl/releases/download/openssl-3.5.9/openssl-3.5.9.tar.gz
-sha256sum app/openssl/packages/openssl-3.5.9.tar.gz
+curl -L -o app/openssl/packages/openssl-3.5.10.tar.gz \
+  https://github.com/openssl/openssl/releases/download/openssl-3.5.10/openssl-3.5.10.tar.gz
+sha256sum app/openssl/packages/openssl-3.5.10.tar.gz
 ```
 
-アーカイブは約 50.8[MiB] です。  
+アーカイブは約 50.9[MiB] です。  
 GitHub が推奨する 50[MiB] を超えるため、このファイルを含むコミットの push 時に警告が表示されます。  
 拒否される上限 (100[MiB]) より小さいため、push はできます。  
 ビルド時に公式アーカイブの SHA-256 と照合するため、展開して不要なファイルを除いた縮小版には置き換えません。  
 上限の根拠は [GitHub のドキュメント](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github) です。
 
 更新時は、OpenSSL 3.5 系の最新の修正版を公式のハッシュと照合し、古いアーカイブを新しいものに置き換えます。  
+4.x などのほかの系列へは更新しません。理由は [採用する系列](../README.md#採用する系列) を参照してください。  
 この文書のバージョンとハッシュ、`bin_internal/build_openssl.py` の `EXPECTED_SHA256` と `OPENSSL_VERSION` も同じ内容に更新します。  
 アーカイブは常に 1 個を配置します。  
 複数ある場合は、対応表に載ったファイル名のうちバージョンが最新のものを選び、未採用のファイルを警告します。  

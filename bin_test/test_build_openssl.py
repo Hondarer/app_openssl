@@ -154,7 +154,7 @@ class BuildOpensslTest(unittest.TestCase):
             Path("/opt/my openssl/gen/install"),
             Path("/opt/my openssl/gen/install/ssl"),
             Path("/opt/my openssl/gen/shlib-variant.conf"),
-            configure_dir=Path("/opt/my openssl/gen/src/openssl-3.5.9"),
+            configure_dir=Path("/opt/my openssl/gen/src/openssl-3.5.10"),
         )
         self.assertIn("--config=../../shlib-variant.conf", relative)
         self.assertIn("--prefix=/opt/my openssl/gen/install", relative)
@@ -170,28 +170,28 @@ class BuildOpensslTest(unittest.TestCase):
 
     def test_select_package_name(self):
         known = {
-            "openssl-3.5.8.tar.gz": "aa",
-            "openssl-3.5.9.tar.gz": "bb",
+            "openssl-3.5.9.tar.gz": "aa",
+            "openssl-3.5.10.tar.gz": "bb",
         }
         selected, rejected = build_openssl.select_package_name(
-            ["openssl-3.5.8.tar.gz", "openssl-3.5.9.tar.gz"],
+            ["openssl-3.5.9.tar.gz", "openssl-3.5.10.tar.gz"],
             known,
         )
-        self.assertEqual("openssl-3.5.9.tar.gz", selected)
-        self.assertEqual(["openssl-3.5.8.tar.gz"], rejected)
+        self.assertEqual("openssl-3.5.10.tar.gz", selected)
+        self.assertEqual(["openssl-3.5.9.tar.gz"], rejected)
         with self.assertRaises(build_openssl.BuildError) as missing:
             build_openssl.select_package_name([], known)
         self.assertIn(build_openssl.UPSTREAM_URL, str(missing.exception))
         with self.assertRaises(build_openssl.BuildError) as unknown:
-            build_openssl.select_package_name(["openssl-3.5.10.tar.gz"], known)
-        self.assertIn("openssl-3.5.10.tar.gz", str(unknown.exception))
+            build_openssl.select_package_name(["openssl-3.5.11.tar.gz"], known)
+        self.assertIn("openssl-3.5.11.tar.gz", str(unknown.exception))
 
     def test_hash_mismatch_stops_before_extract(self):
         with tempfile.TemporaryDirectory(prefix="openssl-hash-") as temporary:
             app = Path(temporary)
             packages = app / "packages"
             packages.mkdir()
-            (packages / "openssl-3.5.9.tar.gz").write_bytes(b"not-an-archive")
+            (packages / "openssl-3.5.10.tar.gz").write_bytes(b"not-an-archive")
             stderr = io.StringIO()
             with mock.patch("sys.stderr", stderr):
                 code = build_openssl.main(["--app-dir", str(app), "--config", "RelWithDebInfo"])

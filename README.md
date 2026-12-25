@@ -8,7 +8,7 @@ c-modernization-kit のワークスペース内 (`framework/makefw` 等と組み
 
 ## 提供する機能
 
-OpenSSL 3.5.9 の libcrypto と libssl を、共有ライブラリとして取り込みます。  
+OpenSSL 3.5.10 の libcrypto と libssl を、共有ライブラリとして取り込みます。  
 openssl コマンドとマニュアルは作りません。
 
 Table: 環境別の OpenSSL 共有ライブラリとリンク指定
@@ -22,10 +22,31 @@ Table: 環境別の OpenSSL 共有ライブラリとリンク指定
 OS にインストールされた OpenSSL の置き換えは行いません。  
 TLS 1.3 と DTLS 1.2、アセンブラー実装は有効です。
 
+### 採用する系列
+
+OpenSSL は、長期サポート (LTS) の 3.5 系を使います。  
+LTS の系列は 5 年間サポートされ、その間は API と ABI の互換性を保ったまま、セキュリティ修正を受け取れます。  
+新しい系列が公開されていても、LTS でなければ採用しません。
+
+Table: OpenSSL の系列とサポートの終了日
+
+| 系列 | LTS | サポートの終了日 |
+|---|---|---|
+| 3.5 | はい | 2030-04-08 |
+| 4.0 | いいえ | 2027-05-14 |
+| 4.1 | いいえ | 2027-11-23 |
+
+LTS でない系列は、サポートの期間が 13 か月と短く、系列を移る作業を繰り返すことになります。  
+メジャー バージョンが変わると、共有ライブラリの名前が変わり、利用側の app の修正も必要です。
+
+次の LTS の系列が公開されたら、3.5 系のサポートの終了日までに移行します。  
+LTS の系列は 2 年ごとの 4 月に公開されます。  
+サポートの方針と終了日は、[OpenSSL のリリース方針](https://openssl-library.org/policies/releasestrat/) で確認できます。
+
 ### ライブラリの名前
 
 第三者管理ライブラリは、OS やほかの製品の同名ライブラリと区別するため、名前に接尾辞 `_app` を付けます。  
-OpenSSL では、Configure のターゲット定義の [`shlib_variant`](https://github.com/openssl/openssl/blob/openssl-3.5.9/Configurations/README.md) に `_app` を指定します。  
+OpenSSL では、Configure のターゲット定義の [`shlib_variant`](https://github.com/openssl/openssl/blob/openssl-3.5.10/Configurations/README.md) に `_app` を指定します。  
 この指定は、次の 3 つに反映されます。
 
 - 共有ライブラリのファイル名
@@ -41,7 +62,7 @@ Windows の import library は、名前を変えても参照する DLL 名は変
 
 ### Configure のオプション
 
-Configure には、[INSTALL.md](https://github.com/openssl/openssl/blob/openssl-3.5.9/INSTALL.md) に記載の次のオプションを渡します。
+Configure には、[INSTALL.md](https://github.com/openssl/openssl/blob/openssl-3.5.10/INSTALL.md) に記載の次のオプションを渡します。
 
 Table: Configure に渡す主なオプションと理由
 
@@ -79,7 +100,7 @@ Windows では、`<windows.h>` (`<wincrypt.h>`) と OpenSSL のヘッダーは�
 OpenSSL のプロバイダー モジュール (`legacy` など) とエンジンは配置しません。  
 既定のプロバイダーは libcrypto に含まれます。
 
-Windows の共有ライブラリは、CRT を `/MD` でリンクします ([`Configurations/10-main.conf`](https://github.com/openssl/openssl/blob/openssl-3.5.9/Configurations/10-main.conf))。  
+Windows の共有ライブラリは、CRT を `/MD` でリンクします ([`Configurations/10-main.conf`](https://github.com/openssl/openssl/blob/openssl-3.5.10/Configurations/10-main.conf))。  
 Windows で OpenSSL をリンクする app は、CRT の設定 (`MSVC_CRT`) をこれに合わせてください。
 
 ## 単体テスト用のモック
@@ -217,10 +238,10 @@ Table: 環境別の OpenSSL のビルドに必要なツール
 | Linux | GCC、GNU アセンブラー、make、Perl 5.10 以上 (`FindBin`、`IPC::Cmd`、`Time::Piece` を含む) |
 | Windows | Visual Studio の C/C++ ビルド ツール (`cl`、`nmake`、`lib`)、NASM 2.13.3 以上、`strawberry-perl` |
 
-RPM 系の Linux では、`perl` パッケージだけでは Perl のモジュールが足りないため、`perl-core` を導入します ([NOTES-PERL.md](https://github.com/openssl/openssl/blob/openssl-3.5.9/NOTES-PERL.md))。  
+RPM 系の Linux では、`perl` パッケージだけでは Perl のモジュールが足りないため、`perl-core` を導入します ([NOTES-PERL.md](https://github.com/openssl/openssl/blob/openssl-3.5.10/NOTES-PERL.md))。  
 個別に導入する場合は `perl-IPC-Cmd` と `perl-Time-Piece` を入れ、EL9 以降は `perl-FindBin` も入れます。
 
-Windows の Configure には、`osname` が `MSWin32` となる Perl が必要です ([NOTES-WINDOWS.md](https://github.com/openssl/openssl/blob/openssl-3.5.9/NOTES-WINDOWS.md))。  
+Windows の Configure には、`osname` が `MSWin32` となる Perl が必要です ([NOTES-WINDOWS.md](https://github.com/openssl/openssl/blob/openssl-3.5.10/NOTES-WINDOWS.md))。  
 Git 付属の Perl (`msys`) は使えません。  
 PowerShell では、次のコマンドで `MSWin32` と表示されることを確認します。  
 二重引用符では `$Config` が PowerShell の変数として展開されるため、単一引用符で囲みます。

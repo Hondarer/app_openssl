@@ -5,12 +5,12 @@ makefw は OpenSSL のソースをコンパイルしない。アセンブルは 
 Makefile が行う。静的ライブラリは配置しない。
 共有ライブラリの名前とシンボル バージョンには、shlib_variant で識別子 _app を付ける。
 
-see: https://github.com/openssl/openssl/blob/openssl-3.5.9/INSTALL.md
-see: https://github.com/openssl/openssl/blob/openssl-3.5.9/NOTES-WINDOWS.md
-see: https://github.com/openssl/openssl/blob/openssl-3.5.9/NOTES-PERL.md
-see: https://github.com/openssl/openssl/blob/openssl-3.5.9/Configurations/10-main.conf
-see: https://github.com/openssl/openssl/blob/openssl-3.5.9/Configurations/README.md
-see: https://github.com/openssl/openssl/blob/openssl-3.5.9/include/openssl/e_os2.h
+see: https://github.com/openssl/openssl/blob/openssl-3.5.10/INSTALL.md
+see: https://github.com/openssl/openssl/blob/openssl-3.5.10/NOTES-WINDOWS.md
+see: https://github.com/openssl/openssl/blob/openssl-3.5.10/NOTES-PERL.md
+see: https://github.com/openssl/openssl/blob/openssl-3.5.10/Configurations/10-main.conf
+see: https://github.com/openssl/openssl/blob/openssl-3.5.10/Configurations/README.md
+see: https://github.com/openssl/openssl/blob/openssl-3.5.10/include/openssl/e_os2.h
 """
 
 from contextlib import contextmanager
@@ -28,15 +28,15 @@ import time
 from pathlib import Path
 
 
-OPENSSL_VERSION = "3.5.9"
+OPENSSL_VERSION = "3.5.10"
 UPSTREAM_URL = (
     "https://github.com/openssl/openssl/releases/download/"
-    "openssl-3.5.9/openssl-3.5.9.tar.gz"
+    "openssl-3.5.10/openssl-3.5.10.tar.gz"
 )
 # 取り込み時点の公式アーカイブ。ファイル名を増やすときは packages/README.md も更新する。
 EXPECTED_SHA256 = {
-    "openssl-3.5.9.tar.gz":
-        "603f5602e2eef00d77fbd429d34dcd5822bb301757a1bc9cdb24c670f1eb859a",
+    "openssl-3.5.10.tar.gz":
+        "809c73022dfbda5dc7c6c6908cb838d59cbbace61c02f4e6b5cbf0b3c456ca03",
 }
 PACKAGE_PATTERN = re.compile(r"^openssl-(\d+)\.(\d+)\.(\d+)\.tar\.gz$", re.IGNORECASE)
 # shared は共有ライブラリを作る。
@@ -47,7 +47,7 @@ PACKAGE_PATTERN = re.compile(r"^openssl-(\d+)\.(\d+)\.(\d+)\.tar\.gz$", re.IGNOR
 # ENGINE API は OpenSSL 3.0 で非推奨であり、利用側は使わない。GCC 14 の -O3 では、
 # padlock_cfb_cipher の 16 バイト未満の端数の処理に -Wstringop-overflow の誤検出が出る。
 # enable-tls1_3 と enable-dtls1_2 は既定で有効な機能を明示する。
-# see: https://github.com/openssl/openssl/blob/openssl-3.5.9/INSTALL.md
+# see: https://github.com/openssl/openssl/blob/openssl-3.5.10/INSTALL.md
 FEATURE_ARGS = [
     "shared",
     "no-autoload-config",
@@ -63,7 +63,7 @@ FEATURE_ARGS = [
 # Git 付属の Perl (msys) を前提とするシェル スクリプトが perl で起動するものを変えないため。
 # Configure は起動した Perl の絶対パス ($^X) を Makefile に記録するため、
 # 以降の make や nmake も同じ Perl を使う。
-# see: https://github.com/openssl/openssl/blob/openssl-3.5.9/Configure
+# see: https://github.com/openssl/openssl/blob/openssl-3.5.10/Configure
 PERL_COMMANDS = {
     "linux": "perl",
     "windows": "strawberry-perl",
@@ -72,7 +72,7 @@ DEVBIN_WIN_URL = "https://github.com/Hondarer/devbin-win"
 # Windows (MSVC) で OpenSSL 本体のソースが出す警告への対処。Configure は、ターゲットの後ろに
 # 書いたコンパイラー オプションを OpenSSL の既定の CFLAGS (/W3 /wd4090 ...) の後ろに追加する。
 # 抑制する警告は、OpenSSL の公式の設定 (/W3) でも出る本体由来のもので、内容を確認したうえで抑制する。
-# see: https://github.com/openssl/openssl/blob/openssl-3.5.9/INSTALL.md
+# see: https://github.com/openssl/openssl/blob/openssl-3.5.10/INSTALL.md
 WINDOWS_COMPILER_ARGS = [
     # C4267: size_t から int などへの変換。本体全体で多数ある。
     "-wd4267",
@@ -112,10 +112,10 @@ REQUIRED_MACROS = (
 # shlib_variant は、共有ライブラリのファイル名、SONAME、シンボル バージョンに反映される。
 # シンボル バージョンは OPENSSL_<版> から OPENSSL_APP_<版> に変わるため、同じプロセスに
 # OS の OpenSSL が読み込まれても、利用側の呼び出しが相手のライブラリへ束縛されない。
-# see: https://github.com/openssl/openssl/blob/openssl-3.5.9/Configurations/README.md
+# see: https://github.com/openssl/openssl/blob/openssl-3.5.10/Configurations/README.md
 SHLIB_VARIANT = "_app"
 # 共有ライブラリの版の番号。OpenSSL の VERSION.dat の SHLIB_VERSION に対応する。
-# see: https://github.com/openssl/openssl/blob/openssl-3.5.9/VERSION.dat
+# see: https://github.com/openssl/openssl/blob/openssl-3.5.10/VERSION.dat
 SHLIB_VERSION = "3"
 SHLIB_BASE_NAMES = ("crypto", "ssl")
 # shlib_variant から決まるシンボル バージョンの接頭辞と、付いてはならない標準の接頭辞。
@@ -246,8 +246,8 @@ def find_msvc_linker(which=None):
     GNU coreutils の link (usr/bin/link.exe) が MSVC より先にあると、legacy プロバイダーの
     DLL などのリンクが "link: extra operand" で失敗する。Configure に LD を絶対パスで渡し、
     PATH の順序に依存しないようにする。
-    see: https://github.com/openssl/openssl/blob/openssl-3.5.9/Configurations/10-main.conf
-    see: https://github.com/openssl/openssl/blob/openssl-3.5.9/INSTALL.md#ld
+    see: https://github.com/openssl/openssl/blob/openssl-3.5.10/Configurations/10-main.conf
+    see: https://github.com/openssl/openssl/blob/openssl-3.5.10/INSTALL.md#ld
     """
     if which is None:
         which = shutil.which
@@ -256,7 +256,7 @@ def find_msvc_linker(which=None):
         raise BuildError(
             "cl が PATH にありません。"
             " Visual Studio の開発者コマンドプロンプトで実行してください。"
-            " see: https://github.com/openssl/openssl/blob/openssl-3.5.9/NOTES-WINDOWS.md"
+            " see: https://github.com/openssl/openssl/blob/openssl-3.5.10/NOTES-WINDOWS.md"
         )
     linker = Path(cl).resolve().parent / "link.exe"
     if not linker.is_file():
@@ -310,7 +310,7 @@ def configure_args(
     else:
         # Linux の Makefile (unix-Makefile.tmpl から生成) は、--config のファイルを
         # 依存先に引用なしで書き出す。相対パスにして、配置先の空白をそこへ出さない。
-        # see: https://github.com/openssl/openssl/blob/openssl-3.5.9/Configurations/unix-Makefile.tmpl
+        # see: https://github.com/openssl/openssl/blob/openssl-3.5.10/Configurations/unix-Makefile.tmpl
         variant_config_text_path = Path(os.path.relpath(variant_config, configure_dir)).as_posix()
     selected = config or "RelWithDebInfo"
     if selected not in ("Debug", "Release", "RelWithDebInfo"):
@@ -395,7 +395,7 @@ def require_perl(version, osname, platform):
             "Windows では osname が MSWin32 の Perl が必要です。"
             f" 検出: {osname}。"
             f" {PERL_COMMANDS['windows']} が Strawberry Perl を指しているか確認してください。"
-            " see: https://github.com/openssl/openssl/blob/openssl-3.5.9/NOTES-WINDOWS.md"
+            " see: https://github.com/openssl/openssl/blob/openssl-3.5.10/NOTES-WINDOWS.md"
         )
 
 
@@ -416,11 +416,11 @@ def find_perl(platform, which=None):
             " Strawberry Perl の perl.exe を strawberry-perl.exe に改名し、"
             "perl\\bin を PATH の後段へ追加すると同じ状態になります。"
             " Git 付属の Perl は使えません。"
-            " see: https://github.com/openssl/openssl/blob/openssl-3.5.9/NOTES-WINDOWS.md"
+            " see: https://github.com/openssl/openssl/blob/openssl-3.5.10/NOTES-WINDOWS.md"
         )
     raise BuildError(
         f"{name} が PATH にありません。Perl 5.10 以上が必要です。"
-        " see: https://github.com/openssl/openssl/blob/openssl-3.5.9/NOTES-PERL.md"
+        " see: https://github.com/openssl/openssl/blob/openssl-3.5.10/NOTES-PERL.md"
     )
 
 
@@ -454,7 +454,7 @@ def require_nasm(version):
         needed = ".".join(str(part) for part in MIN_NASM)
         raise BuildError(
             f"NASM {needed} 以上が必要です。検出: {found}。"
-            " see: https://github.com/openssl/openssl/blob/openssl-3.5.9/INSTALL.md"
+            " see: https://github.com/openssl/openssl/blob/openssl-3.5.10/INSTALL.md"
         )
 
 
@@ -463,7 +463,7 @@ def query_nasm():
         raise BuildError(
             "nasm が PATH にありません。NASM 2.13.3 以上が必要です。"
             " see: https://www.nasm.us/"
-            " see: https://github.com/openssl/openssl/blob/openssl-3.5.9/NOTES-WINDOWS.md"
+            " see: https://github.com/openssl/openssl/blob/openssl-3.5.10/NOTES-WINDOWS.md"
         )
     result = subprocess.run(
         ["nasm", "-v"],
@@ -484,7 +484,7 @@ def require_compiler(platform):
             raise BuildError(
                 f"{', '.join(missing)} が PATH にありません。"
                 " Visual Studio の開発者コマンドプロンプトで実行してください。"
-                " see: https://github.com/openssl/openssl/blob/openssl-3.5.9/NOTES-WINDOWS.md"
+                " see: https://github.com/openssl/openssl/blob/openssl-3.5.10/NOTES-WINDOWS.md"
             )
         return
     missing = [name for name in ("gcc", "make", "ar") if shutil.which(name) is None]
@@ -494,7 +494,7 @@ def require_compiler(platform):
 
 # Configure が読むコアモジュール。RPM の perl だけでは足りない。
 # EL9 以降では FindBin も perl-interpreter から別パッケージ (perl-FindBin) に分かれている。
-# see: https://github.com/openssl/openssl/blob/openssl-3.5.9/NOTES-PERL.md
+# see: https://github.com/openssl/openssl/blob/openssl-3.5.10/NOTES-PERL.md
 REQUIRED_PERL_MODULES = ("FindBin", "IPC::Cmd", "Time::Piece")
 
 
@@ -518,7 +518,7 @@ def require_perl_modules(perl, run=None):
             "Perl のコアモジュールがありません: " + ", ".join(missing) + "。"
             " RPM 系では perl-core を入れてください"
             " (個別に入れる場合は perl-IPC-Cmd、perl-Time-Piece、EL9 以降は perl-FindBin も)。"
-            " see: https://github.com/openssl/openssl/blob/openssl-3.5.9/NOTES-PERL.md"
+            " see: https://github.com/openssl/openssl/blob/openssl-3.5.10/NOTES-PERL.md"
         )
 
 
@@ -548,9 +548,9 @@ def select_package_name(names, known):
     if not names:
         raise BuildError(
             "OpenSSL のソース アーカイブが packages にありません。\n"
-            "  ファイル名: openssl-3.5.9.tar.gz\n"
+            "  ファイル名: openssl-3.5.10.tar.gz\n"
             "  取得例:\n"
-            "    curl -L -o app/openssl/packages/openssl-3.5.9.tar.gz \\\n"
+            "    curl -L -o app/openssl/packages/openssl-3.5.10.tar.gz \\\n"
             f"      {UPSTREAM_URL}\n"
             "  packages/ には、対応表に載った tar.gz を 1 個置いてください。"
         )
@@ -1012,7 +1012,7 @@ def copy_pdbs(source, dest_lib, platform):
     """Windows の DLL と同じ名前の PDB を、DLL と同じ場所へ配置する。
 
     静的アーカイブ用の ossl_static.pdb や providers/legacy.pdb は配置しない。
-    see: https://github.com/openssl/openssl/blob/openssl-3.5.9/Configurations/10-main.conf
+    see: https://github.com/openssl/openssl/blob/openssl-3.5.10/Configurations/10-main.conf
     """
     if platform != "windows":
         return
