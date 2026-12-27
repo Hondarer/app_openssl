@@ -21,7 +21,7 @@ GitHub が推奨する 50[MiB] を超えるため、このファイルを含む�
 
 更新時は、OpenSSL 3.5 系の最新の修正版を公式のハッシュと照合し、古いアーカイブを新しいものに置き換えます。  
 4.x などのほかの系列へは更新しません。理由は [採用する系列](../README.md#採用する系列) を参照してください。  
-この文書のバージョンとハッシュ、`bin_internal/build_openssl.py` の `EXPECTED_SHA256` と `OPENSSL_VERSION` も同じ内容に更新します。  
+この文書のバージョンとハッシュ、`bin_internal/build_openssl.py` の `EXPECTED_SHA256` と `OPENSSL_VERSION`、ワークスペースの部品の一覧 (`app/c-modernization-kit/external-components.toml`) も同じ内容に更新します。  
 アーカイブは常に 1 個を配置します。  
 複数ある場合は、対応表に載ったファイル名のうちバージョンが最新のものを選び、未採用のファイルを警告します。  
 対応表にないファイル名が混在する場合は、ビルドを停止します。  
