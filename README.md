@@ -176,6 +176,13 @@ mock 関数の先頭 3 引数は、呼び出し元のファイル名、行番号
 - `X509_STORE_CTX_get_ex_data`、`X509_STORE_CTX_get0_cert`、`X509_STORE_CTX_set_error`
 - `X509_STORE_CTX_get_error`、`X509_verify_cert`、`X509_cmp_current_time`
 - `X509_get0_notBefore`、`X509_get0_notAfter`、`X509_cmp`
+- `SSL_CTX_set_cert_store`、`SSL_is_server`、`SSL_get_security_level`
+- `SSL_get0_param`、`SSL_get_peer_cert_chain`、`X509_STORE_new`
+- `X509_STORE_free`、`X509_STORE_get1_all_certs`、`OPENSSL_sk_free`
+- `X509_STORE_CTX_new`、`X509_STORE_CTX_free`、`X509_STORE_CTX_init`
+- `X509_STORE_CTX_set_default`、`X509_STORE_CTX_get0_param`、`X509_VERIFY_PARAM_set1`
+- `X509_VERIFY_PARAM_set_auth_level`、`X509_CRL_get0_nextUpdate`、`X509_cmp_time`
+- `ASN1_TIME_compare`、`ASN1_STRING_dup`、`ASN1_TIME_free`
 - `ERR_clear_error`、`ERR_get_error`、`ERR_peek_last_error`、`ERR_reason_error_string`
 
 認証で使用する関数の宣言、実委譲、ラッパー、`MOCK_METHOD`、`ON_CALL` は `test/include/mock_openssl_auth_api_table.h` から展開します。

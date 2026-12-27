@@ -145,6 +145,26 @@ MOCK_OPENSSL_AUTH_API(Ssl, int, SSL_get_event_timeout, (const char *file, const 
 MOCK_OPENSSL_AUTH_API(Ssl, int, SSL_export_keying_material, (const char *file, const int line, const char *func, SSL * connection, unsigned char * output, size_t output_length, const char * label, size_t label_length, const unsigned char * context, size_t context_length, int use_context), (file, line, func, connection, output, output_length, label, label_length, context, context_length, use_context), (const char *, const int, const char *, SSL *, unsigned char *, size_t, const char *, size_t, const unsigned char *, size_t, int), (_, _, _, _, _, _, _, _, _, _, _), (SSL * connection, unsigned char * output, size_t output_length, const char * label, size_t label_length, const unsigned char * context, size_t context_length, int use_context), (connection, output, output_length, label, label_length, context, context_length, use_context), VALUE)
 #endif
 
+#if !defined(MOCK_OPENSSL_AUTH_ONE_FUNCTION) || defined(MOCK_OPENSSL_AUTH_FUNCTION_SSL_CTX_set_cert_store)
+MOCK_OPENSSL_AUTH_API(Ssl, void, SSL_CTX_set_cert_store, (const char *file, const int line, const char *func, SSL_CTX * context, X509_STORE * store), (file, line, func, context, store), (const char *, const int, const char *, SSL_CTX *, X509_STORE *), (_, _, _, _, _), (SSL_CTX * context, X509_STORE * store), (context, store), VOID)
+#endif
+
+#if !defined(MOCK_OPENSSL_AUTH_ONE_FUNCTION) || defined(MOCK_OPENSSL_AUTH_FUNCTION_SSL_is_server)
+MOCK_OPENSSL_AUTH_API(Ssl, int, SSL_is_server, (const char *file, const int line, const char *func, const SSL * connection), (file, line, func, connection), (const char *, const int, const char *, const SSL *), (_, _, _, _), (const SSL * connection), (connection), VALUE)
+#endif
+
+#if !defined(MOCK_OPENSSL_AUTH_ONE_FUNCTION) || defined(MOCK_OPENSSL_AUTH_FUNCTION_SSL_get_security_level)
+MOCK_OPENSSL_AUTH_API(Ssl, int, SSL_get_security_level, (const char *file, const int line, const char *func, const SSL * connection), (file, line, func, connection), (const char *, const int, const char *, const SSL *), (_, _, _, _), (const SSL * connection), (connection), VALUE)
+#endif
+
+#if !defined(MOCK_OPENSSL_AUTH_ONE_FUNCTION) || defined(MOCK_OPENSSL_AUTH_FUNCTION_SSL_get0_param)
+MOCK_OPENSSL_AUTH_API(Ssl, X509_VERIFY_PARAM *, SSL_get0_param, (const char *file, const int line, const char *func, SSL * connection), (file, line, func, connection), (const char *, const int, const char *, SSL *), (_, _, _, _), (SSL * connection), (connection), VALUE)
+#endif
+
+#if !defined(MOCK_OPENSSL_AUTH_ONE_FUNCTION) || defined(MOCK_OPENSSL_AUTH_FUNCTION_SSL_get_peer_cert_chain)
+MOCK_OPENSSL_AUTH_API(Ssl, STACK_OF(X509) *, SSL_get_peer_cert_chain, (const char *file, const int line, const char *func, const SSL * connection), (file, line, func, connection), (const char *, const int, const char *, const SSL *), (_, _, _, _), (const SSL * connection), (connection), VALUE)
+#endif
+
 #if !defined(MOCK_OPENSSL_AUTH_ONE_FUNCTION) || defined(MOCK_OPENSSL_AUTH_FUNCTION_BIO_new_file)
 MOCK_OPENSSL_AUTH_API(Crypto, BIO *, BIO_new_file, (const char *file, const int line, const char *func, const char * path, const char * mode), (file, line, func, path, mode), (const char *, const int, const char *, const char *, const char *), (_, _, _, _, _), (const char * path, const char * mode), (path, mode), VALUE)
 #endif
@@ -279,6 +299,70 @@ MOCK_OPENSSL_AUTH_API(Crypto, const ASN1_TIME *, X509_get0_notAfter, (const char
 
 #if !defined(MOCK_OPENSSL_AUTH_ONE_FUNCTION) || defined(MOCK_OPENSSL_AUTH_FUNCTION_X509_cmp)
 MOCK_OPENSSL_AUTH_API(Crypto, int, X509_cmp, (const char *file, const int line, const char *func, const X509 * left, const X509 * right), (file, line, func, left, right), (const char *, const int, const char *, const X509 *, const X509 *), (_, _, _, _, _), (const X509 * left, const X509 * right), (left, right), VALUE)
+#endif
+
+#if !defined(MOCK_OPENSSL_AUTH_ONE_FUNCTION) || defined(MOCK_OPENSSL_AUTH_FUNCTION_X509_STORE_new)
+MOCK_OPENSSL_AUTH_API(Crypto, X509_STORE *, X509_STORE_new, (const char *file, const int line, const char *func), (file, line, func), (const char *, const int, const char *), (_, _, _), (void), (), VALUE)
+#endif
+
+#if !defined(MOCK_OPENSSL_AUTH_ONE_FUNCTION) || defined(MOCK_OPENSSL_AUTH_FUNCTION_X509_STORE_free)
+MOCK_OPENSSL_AUTH_API(Crypto, void, X509_STORE_free, (const char *file, const int line, const char *func, X509_STORE * store), (file, line, func, store), (const char *, const int, const char *, X509_STORE *), (_, _, _, _), (X509_STORE * store), (store), VOID)
+#endif
+
+#if !defined(MOCK_OPENSSL_AUTH_ONE_FUNCTION) || defined(MOCK_OPENSSL_AUTH_FUNCTION_X509_STORE_get1_all_certs)
+MOCK_OPENSSL_AUTH_API(Crypto, STACK_OF(X509) *, X509_STORE_get1_all_certs, (const char *file, const int line, const char *func, X509_STORE * store), (file, line, func, store), (const char *, const int, const char *, X509_STORE *), (_, _, _, _), (X509_STORE * store), (store), VALUE)
+#endif
+
+#if !defined(MOCK_OPENSSL_AUTH_ONE_FUNCTION) || defined(MOCK_OPENSSL_AUTH_FUNCTION_OPENSSL_sk_free)
+MOCK_OPENSSL_AUTH_API(Crypto, void, OPENSSL_sk_free, (const char *file, const int line, const char *func, OPENSSL_STACK * stack), (file, line, func, stack), (const char *, const int, const char *, OPENSSL_STACK *), (_, _, _, _), (OPENSSL_STACK * stack), (stack), VOID)
+#endif
+
+#if !defined(MOCK_OPENSSL_AUTH_ONE_FUNCTION) || defined(MOCK_OPENSSL_AUTH_FUNCTION_X509_STORE_CTX_new)
+MOCK_OPENSSL_AUTH_API(Crypto, X509_STORE_CTX *, X509_STORE_CTX_new, (const char *file, const int line, const char *func), (file, line, func), (const char *, const int, const char *), (_, _, _), (void), (), VALUE)
+#endif
+
+#if !defined(MOCK_OPENSSL_AUTH_ONE_FUNCTION) || defined(MOCK_OPENSSL_AUTH_FUNCTION_X509_STORE_CTX_free)
+MOCK_OPENSSL_AUTH_API(Crypto, void, X509_STORE_CTX_free, (const char *file, const int line, const char *func, X509_STORE_CTX * store), (file, line, func, store), (const char *, const int, const char *, X509_STORE_CTX *), (_, _, _, _), (X509_STORE_CTX * store), (store), VOID)
+#endif
+
+#if !defined(MOCK_OPENSSL_AUTH_ONE_FUNCTION) || defined(MOCK_OPENSSL_AUTH_FUNCTION_X509_STORE_CTX_init)
+MOCK_OPENSSL_AUTH_API(Crypto, int, X509_STORE_CTX_init, (const char *file, const int line, const char *func, X509_STORE_CTX * store, X509_STORE * trusted, X509 * certificate, STACK_OF(X509) * untrusted), (file, line, func, store, trusted, certificate, untrusted), (const char *, const int, const char *, X509_STORE_CTX *, X509_STORE *, X509 *, STACK_OF(X509) *), (_, _, _, _, _, _, _), (X509_STORE_CTX * store, X509_STORE * trusted, X509 * certificate, STACK_OF(X509) * untrusted), (store, trusted, certificate, untrusted), VALUE)
+#endif
+
+#if !defined(MOCK_OPENSSL_AUTH_ONE_FUNCTION) || defined(MOCK_OPENSSL_AUTH_FUNCTION_X509_STORE_CTX_set_default)
+MOCK_OPENSSL_AUTH_API(Crypto, int, X509_STORE_CTX_set_default, (const char *file, const int line, const char *func, X509_STORE_CTX * store, const char * name), (file, line, func, store, name), (const char *, const int, const char *, X509_STORE_CTX *, const char *), (_, _, _, _, _), (X509_STORE_CTX * store, const char * name), (store, name), VALUE)
+#endif
+
+#if !defined(MOCK_OPENSSL_AUTH_ONE_FUNCTION) || defined(MOCK_OPENSSL_AUTH_FUNCTION_X509_STORE_CTX_get0_param)
+MOCK_OPENSSL_AUTH_API(Crypto, X509_VERIFY_PARAM *, X509_STORE_CTX_get0_param, (const char *file, const int line, const char *func, const X509_STORE_CTX * store), (file, line, func, store), (const char *, const int, const char *, const X509_STORE_CTX *), (_, _, _, _), (const X509_STORE_CTX * store), (store), VALUE)
+#endif
+
+#if !defined(MOCK_OPENSSL_AUTH_ONE_FUNCTION) || defined(MOCK_OPENSSL_AUTH_FUNCTION_X509_VERIFY_PARAM_set1)
+MOCK_OPENSSL_AUTH_API(Crypto, int, X509_VERIFY_PARAM_set1, (const char *file, const int line, const char *func, X509_VERIFY_PARAM * destination, const X509_VERIFY_PARAM * source), (file, line, func, destination, source), (const char *, const int, const char *, X509_VERIFY_PARAM *, const X509_VERIFY_PARAM *), (_, _, _, _, _), (X509_VERIFY_PARAM * destination, const X509_VERIFY_PARAM * source), (destination, source), VALUE)
+#endif
+
+#if !defined(MOCK_OPENSSL_AUTH_ONE_FUNCTION) || defined(MOCK_OPENSSL_AUTH_FUNCTION_X509_VERIFY_PARAM_set_auth_level)
+MOCK_OPENSSL_AUTH_API(Crypto, void, X509_VERIFY_PARAM_set_auth_level, (const char *file, const int line, const char *func, X509_VERIFY_PARAM * parameters, int level), (file, line, func, parameters, level), (const char *, const int, const char *, X509_VERIFY_PARAM *, int), (_, _, _, _, _), (X509_VERIFY_PARAM * parameters, int level), (parameters, level), VOID)
+#endif
+
+#if !defined(MOCK_OPENSSL_AUTH_ONE_FUNCTION) || defined(MOCK_OPENSSL_AUTH_FUNCTION_X509_CRL_get0_nextUpdate)
+MOCK_OPENSSL_AUTH_API(Crypto, const ASN1_TIME *, X509_CRL_get0_nextUpdate, (const char *file, const int line, const char *func, const X509_CRL * revocations), (file, line, func, revocations), (const char *, const int, const char *, const X509_CRL *), (_, _, _, _), (const X509_CRL * revocations), (revocations), VALUE)
+#endif
+
+#if !defined(MOCK_OPENSSL_AUTH_ONE_FUNCTION) || defined(MOCK_OPENSSL_AUTH_FUNCTION_X509_cmp_time)
+MOCK_OPENSSL_AUTH_API(Crypto, int, X509_cmp_time, (const char *file, const int line, const char *func, const ASN1_TIME * time, time_t * reference), (file, line, func, time, reference), (const char *, const int, const char *, const ASN1_TIME *, time_t *), (_, _, _, _, _), (const ASN1_TIME * time, time_t * reference), (time, reference), VALUE)
+#endif
+
+#if !defined(MOCK_OPENSSL_AUTH_ONE_FUNCTION) || defined(MOCK_OPENSSL_AUTH_FUNCTION_ASN1_TIME_compare)
+MOCK_OPENSSL_AUTH_API(Crypto, int, ASN1_TIME_compare, (const char *file, const int line, const char *func, const ASN1_TIME * left, const ASN1_TIME * right), (file, line, func, left, right), (const char *, const int, const char *, const ASN1_TIME *, const ASN1_TIME *), (_, _, _, _, _), (const ASN1_TIME * left, const ASN1_TIME * right), (left, right), VALUE)
+#endif
+
+#if !defined(MOCK_OPENSSL_AUTH_ONE_FUNCTION) || defined(MOCK_OPENSSL_AUTH_FUNCTION_ASN1_STRING_dup)
+MOCK_OPENSSL_AUTH_API(Crypto, ASN1_STRING *, ASN1_STRING_dup, (const char *file, const int line, const char *func, const ASN1_STRING * string), (file, line, func, string), (const char *, const int, const char *, const ASN1_STRING *), (_, _, _, _), (const ASN1_STRING * string), (string), VALUE)
+#endif
+
+#if !defined(MOCK_OPENSSL_AUTH_ONE_FUNCTION) || defined(MOCK_OPENSSL_AUTH_FUNCTION_ASN1_TIME_free)
+MOCK_OPENSSL_AUTH_API(Crypto, void, ASN1_TIME_free, (const char *file, const int line, const char *func, ASN1_TIME * time), (file, line, func, time), (const char *, const int, const char *, ASN1_TIME *), (_, _, _, _), (ASN1_TIME * time), (time), VOID)
 #endif
 
 #if !defined(MOCK_OPENSSL_AUTH_ONE_FUNCTION) || defined(MOCK_OPENSSL_AUTH_FUNCTION_ERR_clear_error)

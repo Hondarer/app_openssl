@@ -133,6 +133,14 @@ extern "C"
                                        context_length, use_context) \
         mock_SSL_export_keying_material(__FILE__, __LINE__, __func__, connection, output, output_length, label, \
                                         label_length, context, context_length, use_context)
+
+    #define SSL_CTX_set_cert_store(context, store) \
+        mock_SSL_CTX_set_cert_store(__FILE__, __LINE__, __func__, context, store)
+    #define SSL_is_server(connection)           mock_SSL_is_server(__FILE__, __LINE__, __func__, connection)
+    #define SSL_get_security_level(connection)  mock_SSL_get_security_level(__FILE__, __LINE__, __func__, connection)
+    #define SSL_get0_param(connection)          mock_SSL_get0_param(__FILE__, __LINE__, __func__, connection)
+    #define SSL_get_peer_cert_chain(connection) mock_SSL_get_peer_cert_chain(__FILE__, __LINE__, __func__, connection)
+
     #define BIO_new_file(path, mode) mock_BIO_new_file(__FILE__, __LINE__, __func__, path, mode)
     #define BIO_new(method)          mock_BIO_new(__FILE__, __LINE__, __func__, method)
     #define BIO_free(bio)            mock_BIO_free(__FILE__, __LINE__, __func__, bio)
@@ -176,10 +184,33 @@ extern "C"
     #define X509_get0_notBefore(certificate) mock_X509_get0_notBefore(__FILE__, __LINE__, __func__, certificate)
     #define X509_get0_notAfter(certificate)  mock_X509_get0_notAfter(__FILE__, __LINE__, __func__, certificate)
     #define X509_cmp(left, right)            mock_X509_cmp(__FILE__, __LINE__, __func__, left, right)
-    #define ERR_clear_error()                mock_ERR_clear_error(__FILE__, __LINE__, __func__)
-    #define ERR_get_error()                  mock_ERR_get_error(__FILE__, __LINE__, __func__)
-    #define ERR_peek_last_error()            mock_ERR_peek_last_error(__FILE__, __LINE__, __func__)
-    #define ERR_reason_error_string(error)   mock_ERR_reason_error_string(__FILE__, __LINE__, __func__, error)
+
+    #define X509_STORE_new()                 mock_X509_STORE_new(__FILE__, __LINE__, __func__)
+    #define X509_STORE_free(store)           mock_X509_STORE_free(__FILE__, __LINE__, __func__, store)
+    #define X509_STORE_get1_all_certs(store) mock_X509_STORE_get1_all_certs(__FILE__, __LINE__, __func__, store)
+    #define OPENSSL_sk_free(stack)           mock_OPENSSL_sk_free(__FILE__, __LINE__, __func__, stack)
+    #define X509_STORE_CTX_new()             mock_X509_STORE_CTX_new(__FILE__, __LINE__, __func__)
+    #define X509_STORE_CTX_free(store)       mock_X509_STORE_CTX_free(__FILE__, __LINE__, __func__, store)
+    #define X509_STORE_CTX_init(store, trusted, certificate, untrusted) \
+        mock_X509_STORE_CTX_init(__FILE__, __LINE__, __func__, store, trusted, certificate, untrusted)
+    #define X509_STORE_CTX_set_default(store, name) \
+        mock_X509_STORE_CTX_set_default(__FILE__, __LINE__, __func__, store, name)
+    #define X509_STORE_CTX_get0_param(store) mock_X509_STORE_CTX_get0_param(__FILE__, __LINE__, __func__, store)
+    #define X509_VERIFY_PARAM_set1(destination, source) \
+        mock_X509_VERIFY_PARAM_set1(__FILE__, __LINE__, __func__, destination, source)
+    #define X509_VERIFY_PARAM_set_auth_level(parameters, level) \
+        mock_X509_VERIFY_PARAM_set_auth_level(__FILE__, __LINE__, __func__, parameters, level)
+    #define X509_CRL_get0_nextUpdate(revocations) \
+        mock_X509_CRL_get0_nextUpdate(__FILE__, __LINE__, __func__, revocations)
+    #define X509_cmp_time(time, reference) mock_X509_cmp_time(__FILE__, __LINE__, __func__, time, reference)
+    #define ASN1_TIME_compare(left, right) mock_ASN1_TIME_compare(__FILE__, __LINE__, __func__, left, right)
+    #define ASN1_STRING_dup(string)        mock_ASN1_STRING_dup(__FILE__, __LINE__, __func__, string)
+    #define ASN1_TIME_free(time)           mock_ASN1_TIME_free(__FILE__, __LINE__, __func__, time)
+
+    #define ERR_clear_error()              mock_ERR_clear_error(__FILE__, __LINE__, __func__)
+    #define ERR_get_error()                mock_ERR_get_error(__FILE__, __LINE__, __func__)
+    #define ERR_peek_last_error()          mock_ERR_peek_last_error(__FILE__, __LINE__, __func__)
+    #define ERR_reason_error_string(error) mock_ERR_reason_error_string(__FILE__, __LINE__, __func__, error)
 
     #define EVP_CIPHER_CTX_new()     mock_EVP_CIPHER_CTX_new(__FILE__, __LINE__, __func__)
     #define EVP_CIPHER_CTX_free(ctx) mock_EVP_CIPHER_CTX_free(__FILE__, __LINE__, __func__, ctx)
