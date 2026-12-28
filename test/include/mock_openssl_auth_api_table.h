@@ -365,6 +365,18 @@ MOCK_OPENSSL_AUTH_API(Crypto, ASN1_STRING *, ASN1_STRING_dup, (const char *file,
 MOCK_OPENSSL_AUTH_API(Crypto, void, ASN1_TIME_free, (const char *file, const int line, const char *func, ASN1_TIME * time), (file, line, func, time), (const char *, const int, const char *, ASN1_TIME *), (_, _, _, _), (ASN1_TIME * time), (time), VOID)
 #endif
 
+#if !defined(MOCK_OPENSSL_AUTH_ONE_FUNCTION) || defined(MOCK_OPENSSL_AUTH_FUNCTION_SSL_CTX_get0_certificate)
+MOCK_OPENSSL_AUTH_API(Ssl, X509 *, SSL_CTX_get0_certificate, (const char *file, const int line, const char *func, const SSL_CTX * context), (file, line, func, context), (const char *, const int, const char *, const SSL_CTX *), (_, _, _, _), (const SSL_CTX * context), (context), VALUE)
+#endif
+
+#if !defined(MOCK_OPENSSL_AUTH_ONE_FUNCTION) || defined(MOCK_OPENSSL_AUTH_FUNCTION_X509_STORE_CTX_get0_chain)
+MOCK_OPENSSL_AUTH_API(Crypto, STACK_OF(X509) *, X509_STORE_CTX_get0_chain, (const char *file, const int line, const char *func, const X509_STORE_CTX * store), (file, line, func, store), (const char *, const int, const char *, const X509_STORE_CTX *), (_, _, _, _), (const X509_STORE_CTX * store), (store), VALUE)
+#endif
+
+#if !defined(MOCK_OPENSSL_AUTH_ONE_FUNCTION) || defined(MOCK_OPENSSL_AUTH_FUNCTION_i2d_X509)
+MOCK_OPENSSL_AUTH_API(Crypto, int, i2d_X509, (const char *file, const int line, const char *func, const X509 * certificate, unsigned char ** output), (file, line, func, certificate, output), (const char *, const int, const char *, const X509 *, unsigned char **), (_, _, _, _, _), (const X509 * certificate, unsigned char ** output), (certificate, output), VALUE)
+#endif
+
 #if !defined(MOCK_OPENSSL_AUTH_ONE_FUNCTION) || defined(MOCK_OPENSSL_AUTH_FUNCTION_ERR_clear_error)
 MOCK_OPENSSL_AUTH_API(Crypto, void, ERR_clear_error, (const char *file, const int line, const char *func), (file, line, func), (const char *, const int, const char *), (_, _, _), (void), (), VOID)
 #endif

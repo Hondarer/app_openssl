@@ -183,6 +183,7 @@ mock 関数の先頭 3 引数は、呼び出し元のファイル名、行番号
 - `X509_STORE_CTX_set_default`、`X509_STORE_CTX_get0_param`、`X509_VERIFY_PARAM_set1`
 - `X509_VERIFY_PARAM_set_auth_level`、`X509_CRL_get0_nextUpdate`、`X509_cmp_time`
 - `ASN1_TIME_compare`、`ASN1_STRING_dup`、`ASN1_TIME_free`
+- `SSL_CTX_get0_certificate`、`X509_STORE_CTX_get0_chain`、`i2d_X509`
 - `ERR_clear_error`、`ERR_get_error`、`ERR_peek_last_error`、`ERR_reason_error_string`
 
 認証で使用する関数の宣言、実委譲、ラッパー、`MOCK_METHOD`、`ON_CALL` は `test/include/mock_openssl_auth_api_table.h` から展開します。

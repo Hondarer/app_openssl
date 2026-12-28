@@ -207,6 +207,10 @@ extern "C"
     #define ASN1_STRING_dup(string)        mock_ASN1_STRING_dup(__FILE__, __LINE__, __func__, string)
     #define ASN1_TIME_free(time)           mock_ASN1_TIME_free(__FILE__, __LINE__, __func__, time)
 
+    #define SSL_CTX_get0_certificate(context) mock_SSL_CTX_get0_certificate(__FILE__, __LINE__, __func__, context)
+    #define X509_STORE_CTX_get0_chain(store)  mock_X509_STORE_CTX_get0_chain(__FILE__, __LINE__, __func__, store)
+    #define i2d_X509(certificate, output)     mock_i2d_X509(__FILE__, __LINE__, __func__, certificate, output)
+
     #define ERR_clear_error()              mock_ERR_clear_error(__FILE__, __LINE__, __func__)
     #define ERR_get_error()                mock_ERR_get_error(__FILE__, __LINE__, __func__)
     #define ERR_peek_last_error()          mock_ERR_peek_last_error(__FILE__, __LINE__, __func__)
