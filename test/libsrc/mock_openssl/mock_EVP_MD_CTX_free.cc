@@ -1,5 +1,6 @@
 #include <test_com.h>
 #include <mock_instance.h>
+#include <mock_trace.h>
 #include <sharedLibrary.h>
 #include <mock_openssl.h>
 
@@ -19,6 +20,8 @@ void delegate_real_EVP_MD_CTX_free(const char *file, const int line, const char 
 
 void mock_EVP_MD_CTX_free(const char *file, const int line, const char *func, EVP_MD_CTX *ctx)
 {
+    const testfw::MockTrace trace = testfw::MockTraceFunction("EVP_MD_CTX_free").withCaller(file, line, func, ctx);
+
     if (auto mock_call = TESTFW_MOCK_ACQUIRE(_mock_openssl); mock_call)
     {
         mock_call->EVP_MD_CTX_free(file, line, func, ctx);
@@ -28,16 +31,5 @@ void mock_EVP_MD_CTX_free(const char *file, const int line, const char *func, EV
         delegate_real_EVP_MD_CTX_free(file, line, func, ctx);
     }
 
-    if (getTraceLevel() > TRACE_NONE)
-    {
-        printf("  > EVP_MD_CTX_free");
-        if (getTraceLevel() >= TRACE_DETAIL)
-        {
-            printf(" from %s:%d\n", file, line);
-        }
-        else
-        {
-            printf("\n");
-        }
-    }
+    trace.finish();
 }

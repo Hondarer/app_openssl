@@ -1,5 +1,6 @@
 #include <test_com.h>
 #include <mock_instance.h>
+#include <mock_trace.h>
 #include <sharedLibrary.h>
 #include <mock_openssl.h>
 
@@ -21,6 +22,8 @@ int delegate_real_EVP_CIPHER_CTX_ctrl(const char *file, const int line, const ch
 int mock_EVP_CIPHER_CTX_ctrl(const char *file, const int line, const char *func, EVP_CIPHER_CTX *ctx, int type, int arg,
                              void *ptr)
 {
+    const testfw::MockTrace trace =
+        testfw::MockTraceFunction("EVP_CIPHER_CTX_ctrl").withCaller(file, line, func, ctx, type, arg, ptr);
     int mock_ret;
 
     if (auto mock_call = TESTFW_MOCK_ACQUIRE(_mock_openssl); mock_call)
@@ -32,18 +35,7 @@ int mock_EVP_CIPHER_CTX_ctrl(const char *file, const int line, const char *func,
         mock_ret = delegate_real_EVP_CIPHER_CTX_ctrl(file, line, func, ctx, type, arg, ptr);
     }
 
-    if (getTraceLevel() > TRACE_NONE)
-    {
-        printf("  > EVP_CIPHER_CTX_ctrl");
-        if (getTraceLevel() >= TRACE_DETAIL)
-        {
-            printf(" from %s:%d\n", file, line);
-        }
-        else
-        {
-            printf("\n");
-        }
-    }
+    trace.finish(mock_ret);
 
     return mock_ret;
 }
