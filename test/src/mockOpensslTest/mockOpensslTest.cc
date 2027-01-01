@@ -65,6 +65,8 @@ TEST(mockOpensslTest, overrides_new_auth_functions_and_macros)
 {
     // Arrange
     NiceMock<Mock_openssl> mock_openssl;
+
+    // [状態] - 置換対象の引数と呼び出し元情報を受け取る変数を初期化する。
     const char *expected_file = mock_openssl_test_caller_file();
     BIO *dummy_bio = reinterpret_cast<BIO *>(0x1001);
     SSL_CTX *dummy_ctx = reinterpret_cast<SSL_CTX *>(0x1002);
@@ -83,7 +85,6 @@ TEST(mockOpensslTest, overrides_new_auth_functions_and_macros)
     int line_use_key = 0;
     int line_add_cert = 0;
     int line_err_get = 0;
-    // [状態] - 置換対象の引数と呼び出し元情報を受け取る変数を初期化する。
 
     // Pre-Assert
     // [Pre-Assert確認_正常系] - BIO_s_secmem() が expected_file と等しい文字列、"mock_openssl_test_call_bio_s_secmem" と等しい文字列を指定して 1 回呼び出されること。
