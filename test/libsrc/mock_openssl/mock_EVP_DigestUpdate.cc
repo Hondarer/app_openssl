@@ -16,6 +16,7 @@ int delegate_real_EVP_DigestUpdate(const char *file, const int line, const char 
 
     static auto real_fn =
         reinterpret_cast<decltype(&EVP_DigestUpdate)>(resolveSharedSymbolOrExit(kLibCryptoName, "EVP_DigestUpdate"));
+
     return real_fn(ctx, d, cnt);
 }
 

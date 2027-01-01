@@ -16,6 +16,7 @@ int delegate_real_EVP_CIPHER_CTX_ctrl(const char *file, const int line, const ch
 
     static auto real_fn = reinterpret_cast<decltype(&EVP_CIPHER_CTX_ctrl)>(
         resolveSharedSymbolOrExit(kLibCryptoName, "EVP_CIPHER_CTX_ctrl"));
+
     return real_fn(ctx, type, arg, ptr);
 }
 

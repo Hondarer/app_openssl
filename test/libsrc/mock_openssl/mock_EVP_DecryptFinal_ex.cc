@@ -16,6 +16,7 @@ int delegate_real_EVP_DecryptFinal_ex(const char *file, const int line, const ch
 
     static auto real_fn = reinterpret_cast<decltype(&EVP_DecryptFinal_ex)>(
         resolveSharedSymbolOrExit(kLibCryptoName, "EVP_DecryptFinal_ex"));
+
     return real_fn(ctx, out, outl);
 }
 

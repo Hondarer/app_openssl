@@ -15,6 +15,7 @@ int delegate_real_RAND_bytes(const char *file, const int line, const char *func,
 
     static auto real_fn =
         reinterpret_cast<decltype(&RAND_bytes)>(resolveSharedSymbolOrExit(kLibCryptoName, "RAND_bytes"));
+
     return real_fn(buf, num);
 }
 

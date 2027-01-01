@@ -15,6 +15,7 @@ const EVP_CIPHER *delegate_real_EVP_aes_256_gcm(const char *file, const int line
 
     static auto real_fn =
         reinterpret_cast<decltype(&EVP_aes_256_gcm)>(resolveSharedSymbolOrExit(kLibCryptoName, "EVP_aes_256_gcm"));
+
     return real_fn();
 }
 

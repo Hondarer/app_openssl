@@ -22,29 +22,37 @@ int mock_openssl_test_probe_secmem_and_error(unsigned long *first_error, unsigne
     {
         return -1;
     }
+
     BIO *bio = BIO_new(method);
     if (bio == NULL)
     {
         return -2;
     }
+
     if (BIO_set_mem_eof_return(bio, 0) <= 0)
     {
         (void)BIO_free(bio);
         return -3;
     }
+
     EVP_PKEY *key = PEM_read_bio_PrivateKey(bio, NULL, NULL, NULL);
     (void)BIO_free(bio);
+
     if (key != NULL)
     {
         EVP_PKEY_free(key);
         return -4;
     }
+
     *first_error = ERR_get_error();
+
     do
     {
         current = ERR_get_error();
     } while (current != 0UL);
+
     *after_drain_error = ERR_get_error();
+
     return 0;
 }
 

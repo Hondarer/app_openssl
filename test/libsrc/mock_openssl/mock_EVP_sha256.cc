@@ -15,6 +15,7 @@ const EVP_MD *delegate_real_EVP_sha256(const char *file, const int line, const c
 
     static auto real_fn =
         reinterpret_cast<decltype(&EVP_sha256)>(resolveSharedSymbolOrExit(kLibCryptoName, "EVP_sha256"));
+
     return real_fn();
 }
 
